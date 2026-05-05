@@ -1,0 +1,93 @@
+.kanban-board {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.kanban-column {
+  flex: 1 0 260px;
+  min-width: 260px;
+  max-width: 420px;
+  background: var(--pico-card-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  padding: 0.75rem;
+  min-height: 200px;
+  transition: background 0.15s;
+
+  &.drag-over {
+    background: var(--pico-primary-focus);
+  }
+}
+
+.kanban-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--pico-muted-border-color);
+}
+
+.badge {
+  background: var(--pico-secondary-background);
+  color: var(--pico-secondary-inverse);
+  border-radius: 999px;
+  padding: 0 6px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.kanban-card {
+  background: var(--pico-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.5rem;
+  cursor: grab;
+
+  &:active { cursor: grabbing; }
+  &:hover { box-shadow: var(--pico-box-shadow); }
+}
+
+.kanban-card-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.kanban-card-desc {
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+  margin-bottom: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kanban-card-meta {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+}
+
+.kanban-card-actions {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  button { margin-bottom: 0; }
+}
+
+.kanban-empty {
+  text-align: center;
+  color: var(--pico-muted-color);
+  font-size: 0.8rem;
+  padding: 1rem 0;
+  border: 2px dashed var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+}

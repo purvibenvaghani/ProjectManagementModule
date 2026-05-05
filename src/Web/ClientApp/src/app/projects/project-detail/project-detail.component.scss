@@ -1,0 +1,62 @@
+
+// article {
+//   padding: 0.75rem;
+//   margin-bottom: 0;
+
+//   >header {
+//     padding-bottom: 0.75rem;
+//     margin-bottom: 0.75rem;
+//   }
+// }
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--pico-secondary-background);
+  color: var(--pico-secondary-inverse);
+}
+
+.view-toggle {
+  display: flex;
+  background: var(--pico-secondary-background);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+
+  button {
+    border: none;
+    background: transparent;
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--pico-secondary-inverse);
+    transition: background 0.15s, color 0.15s;
+
+    &.active {
+      background: var(--pico-primary);
+      color: var(--pico-primary-inverse);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+  }
+}
+
+.create-btn {
+  border: none;
+  background: var(--pico-primary);
+  color: var(--pico-primary-inverse);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    opacity: 0.9;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+}

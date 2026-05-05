@@ -1,0 +1,47 @@
+<div class="kanban-board">
+  @for (status of statuses; track status.id) {
+    <div class="kanban-column"
+         (dragover)="onDragOver($event)"
+         (dragleave)="onDragLeave($event)"
+         (drop)="onDrop($event, status)">
+
+      <div class="kanban-column-header">
+        <strong>{{ status.name }}</strong>
+        <span class="badge">{{ itemsForStatus(status.id!).length }}</span>
+      </div>
+
+      @for (item of itemsForStatus(status.id!); track item.id) {
+        <div class="kanban-card"
+             draggable="true"
+             (dragstart)="onDragStart($event, item)">
+
+          <div class="kanban-card-title">{{ item.title }}</div>
+
+          @if (item.description) {
+            <div class="kanban-card-desc">{{ item.description }}</div>
+          }
+
+          <div class="kanban-card-meta">
+            @if (item.assigneeName) {
+              <small>👤 {{ item.assigneeName }}</small>
+            }
+            @if (item.dueDate) {
+              <small>📅 {{ formatDate(item.dueDate) }}</small>
+            }
+          </div>
+
+          <div class="kanban-card-actions">
+            <button class="outline" style="font-size:0.7rem; padding:2px 6px;"
+                    (click)="editItem.emit(item)">Edit</button>
+            <button class="outline contrast" style="font-size:0.7rem; padding:2px 6px;"
+                    (click)="deleteItem.emit(item)">Delete</button>
+          </div>
+        </div>
+      }
+
+      @if (itemsForStatus(status.id!).length === 0) {
+        <div class="kanban-empty">Drop items here</div>
+      }
+    </div>
+  }
+</div>

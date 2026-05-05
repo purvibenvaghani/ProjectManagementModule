@@ -1,0 +1,90 @@
+<article>
+  <header>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0">Projects</h2>
+      <button (click)="showCreateDialog()">
+        <lucide-icon name="plus" size="16" style="vertical-align:middle; margin-right:4px;"></lucide-icon>
+        New Project
+      </button>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <p aria-busy="true">Loading projects...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (projects().length === 0) {
+    <p>No projects yet. Create your first project!</p>
+  } @else {
+    <figure>
+      <table>
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Items</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (project of projects(); track project.id) {
+            <tr>
+              <td><strong>{{ project.projectKey }}</strong></td>
+              <td>
+                <a [routerLink]="['/projects', project.id]" style="cursor:pointer;">
+                  {{ project.title }}
+                </a>
+              </td>
+              <td>{{ project.description ?? '—' }}</td>
+              <td>{{ project.itemCount }}</td>
+              <td>
+                <button class="outline" (click)="openProject(project.id!)">Open</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </figure>
+  }
+</article>
+
+<!-- Create Project Dialog -->
+<dialog #createDialog>
+  <article>
+    <header>
+      <button class="close" (click)="cancelCreate()" aria-label="Close"></button>
+      <h3>New Project</h3>
+    </header>
+
+    <div>
+      <label>
+        Name <span aria-label="required">*</span>
+        <input type="text" [(ngModel)]="newProject.title" placeholder="e.g. My App" required />
+      </label>
+
+      <label>
+        Project Key <span aria-label="required">*</span>
+        <input type="text" [(ngModel)]="newProject.projectKey" placeholder="e.g. APP" maxlength="10"
+               style="text-transform:uppercase;" required />
+        <small>Short uppercase code, e.g. APP, PM1 (max 10 chars)</small>
+      </label>
+
+      <label>
+        Description
+        <textarea [(ngModel)]="newProject.description" rows="3" placeholder="Optional description"></textarea>
+      </label>
+    </div>
+
+    @if (saveError()) {
+      <p style="color: var(--pico-del-color);">{{ saveError() }}</p>
+    }
+
+    <footer>
+      <button class="secondary" (click)="cancelCreate()">Cancel</button>
+      <button (click)="createProject()" [disabled]="!newProject.title || !newProject.projectKey || saving()">
+        {{ saving() ? 'Creating...' : 'Create' }}
+      </button>
+    </footer>
+  </article>
+</dialog>

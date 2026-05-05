@@ -1,0 +1,156 @@
+<article>
+  <header>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0">Statuses</h3>
+      <button (click)="showCreateDialog()">
+        <lucide-icon name="plus" size="16" style="vertical-align:middle; margin-right:4px;"></lucide-icon>
+        New Status
+      </button>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <p aria-busy="true">Loading statuses...</p>
+  } @else if (error()) {
+    <p style="color: var(--pico-del-color);">{{ error() }}</p>
+  } @else if (statuses().length === 0) {
+    <p>No statuses yet. Create your first status!</p>
+  } @else {
+    <figure>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Order</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (status of statuses(); track status.id) {
+            <tr>
+              <td>{{ status.name }}</td>
+              <td>{{ status.description ?? '—' }}</td>
+              <td>{{ status.order ?? '—' }}</td>
+              <td>
+                <button 
+                  class="outline" 
+                  style="margin-right: 0.5rem;"
+                  (click)="showEditDialog(status)">
+                  Edit
+                </button>
+                <button 
+                  class="outline" 
+                  style="color: var(--pico-del-color);"
+                  [disabled]="deleting() === status.id"
+                  (click)="deleteStatus(status.id!)">
+                  {{ deleting() === status.id ? 'Deleting...' : 'Delete' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </figure>
+  }
+</article>
+
+<!-- Create Status Dialog -->
+<dialog #createDialog>
+  <article>
+    <header>
+      <button class="close" (click)="cancelCreate()" aria-label="Close"></button>
+      <h3>New Status</h3>
+    </header>
+
+    <div>
+      <label>
+        Status Name <span aria-label="required">*</span>
+        <input 
+          type="text" 
+          [(ngModel)]="newStatus.name" 
+          placeholder="e.g. To Do, In Progress, Done" 
+          required />
+      </label>
+
+      <label>
+        Description
+        <textarea 
+          [(ngModel)]="newStatus.description" 
+          rows="2" 
+          placeholder="Optional description"></textarea>
+      </label>
+
+      <label>
+        Order
+        <input 
+          type="number" 
+          [(ngModel)]="newStatus.order" 
+          placeholder="0" 
+          min="0" />
+        <small>Used for sorting statuses</small>
+      </label>
+    </div>
+
+    @if (saveError()) {
+      <p style="color: var(--pico-del-color);">{{ saveError() }}</p>
+    }
+
+    <footer>
+      <button class="secondary" (click)="cancelCreate()">Cancel</button>
+      <button (click)="createStatus()" [disabled]="!newStatus.name.trim() || saving()">
+        {{ saving() ? 'Creating...' : 'Create' }}
+      </button>
+    </footer>
+  </article>
+</dialog>
+
+<!-- Edit Status Dialog -->
+<dialog #editDialog>
+  <article>
+    <header>
+      <button class="close" (click)="cancelEdit()" aria-label="Close"></button>
+      <h3>Edit Status</h3>
+    </header>
+
+    <div>
+      <label>
+        Status Name <span aria-label="required">*</span>
+        <input 
+          type="text" 
+          [(ngModel)]="newStatus.name" 
+          placeholder="e.g. To Do, In Progress, Done" 
+          required />
+      </label>
+
+      <label>
+        Description
+        <textarea 
+          [(ngModel)]="newStatus.description" 
+          rows="2" 
+          placeholder="Optional description"></textarea>
+      </label>
+
+      <label>
+        Order
+        <input 
+          type="number" 
+          [(ngModel)]="newStatus.order" 
+          placeholder="0" 
+          min="0" />
+        <small>Used for sorting statuses</small>
+      </label>
+    </div>
+
+    @if (saveError()) {
+      <p style="color: var(--pico-del-color);">{{ saveError() }}</p>
+    }
+
+    <footer>
+      <button class="secondary" (click)="cancelEdit()">Cancel</button>
+      <button (click)="updateStatus()" [disabled]="!newStatus.name.trim() || saving()">
+        {{ saving() ? 'Updating...' : 'Update' }}
+      </button>
+    </footer>
+  </article>
+</dialog>

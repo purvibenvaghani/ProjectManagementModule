@@ -1,0 +1,61 @@
+<dialog #dialog>
+  <article>
+    <header>
+      <button class="close" (click)="cancel()" aria-label="Close"></button>
+      <h3>{{ isEdit ? 'Edit Item' : 'New To-Do Item' }}</h3>
+    </header>
+
+    <div>
+      <label>
+        Title <span aria-label="required">*</span>
+        <input type="text" [(ngModel)]="form.title" placeholder="What needs to be done?" required />
+      </label>
+
+      <label>
+        Description
+        <textarea [(ngModel)]="form.description" rows="3" placeholder="Optional details..."></textarea>
+      </label>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <label>
+          Status
+          <select [(ngModel)]="form.statusId">
+            @for (status of statuses; track status.id) {
+              <option [value]="status.id">{{ status.name }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Due Date
+          <input type="date" [(ngModel)]="form.dueDate" />
+        </label>
+      </div>
+
+      <label>
+        Assignee
+        <select [(ngModel)]="form.assigneeId">
+          <option [value]="undefined">— Unassigned —</option>
+          @for (user of users; track user.id) {
+            <option [value]="user.id">{{ user.userName ?? user.email }}</option>
+          }
+        </select>
+      </label>
+
+      @if (isEdit && editItem?.reporterName) {
+        <small>Reporter: {{ editItem?.reporterName }}</small>
+      }
+    </div>
+
+    @if (error) {
+      <p style="color: var(--pico-del-color);">{{ error }}</p>
+    }
+
+    <footer>
+      <button class="secondary" (click)="cancel()">Cancel</button>
+      <button (click)="submit()" [disabled]="!form.title.trim() || saving">
+        {{ saving ? 'Saving...' : (isEdit ? 'Update' : 'Create') }}
+      </button>
+    </footer>
+  </article>
+</dialog>

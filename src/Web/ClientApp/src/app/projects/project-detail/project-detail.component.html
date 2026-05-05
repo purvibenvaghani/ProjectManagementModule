@@ -1,0 +1,96 @@
+@if (loading()) {
+  <p aria-busy="true">Loading...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else {
+  <article>
+    <header>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <button class="outline secondary" style="margin-right:0.5rem; padding:0.4rem 0.6rem;" (click)="goBack()" title="Go back">←</button>
+          <h3 style="margin:0; display:inline; margin-left:0.5rem;">{{ project()?.title }}</h3>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <div class="view-toggle">
+  <button [class.active]="view() === 'list'" (click)="setView('list')">
+    ☰ List
+  </button>
+  <button [class.active]="view() === 'kanban'" (click)="setView('kanban')">
+    ⊞ Kanban
+  </button>
+</div>
+
+          <button class="create-btn" (click)="openCreateDialog()">
+            <lucide-icon name="plus" size="16" style="vertical-align:middle; margin-right:4px;"></lucide-icon>New
+          </button>
+        </div>
+      </div>
+      @if (project()?.description) {
+        <p style="margin:0.5rem 0 0; opacity:0.75; font-size:0.9rem;">{{ project()?.description }}</p>
+      }
+    </header>
+
+    <!-- List View -->
+    @if (view() === 'list') {
+      @if (items().length === 0) {
+        <p>No items yet. Create your first to-do item!</p>
+      } @else {
+        <figure>
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Assignee</th>
+                <th>Reporter</th>
+                <th>Due Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of items(); track item.id) {
+                <tr>
+                  <td>{{ item.title }}</td>
+                  <td><span class="status-badge">{{ item.statusName }}</span></td>
+                  <td>{{ item.assigneeName ?? '—' }}</td>
+                  <td>{{ item.reporterName ?? '—' }}</td>
+                  <td>{{ formatDate(item.dueDate) }}</td>
+                  <td>
+                    <div style="display:flex; gap:0.3rem;">
+                      <button class="outline" style="font-size:0.75rem; padding:3px 8px;"
+                              (click)="openEditDialog(item)">Edit</button>
+                      <button class="outline contrast" style="font-size:0.75rem; padding:3px 8px;"
+                              (click)="deleteItem(item)">Del</button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </figure>
+      }
+    }
+
+    <!-- Kanban View -->
+    @if (view() === 'kanban') {
+      <app-kanban-board
+        [items]="items()"
+        [statuses]="statuses()"
+        (statusChange)="onStatusChange($event)"
+        (editItem)="openEditDialog($event)"
+        (deleteItem)="deleteItem($event)">
+      </app-kanban-board>
+    }
+  </article>
+}
+
+<!-- Create/Edit Dialog -->
+<app-create-edit-item
+  #itemDialog
+  [projectId]="projectId"
+  [statuses]="statuses()"
+  [users]="users()"
+  [editItem]="editingItem()"
+  (saved)="onItemSaved($event)"
+  (cancelled)="editingItem.set(null)">
+</app-create-edit-item>
